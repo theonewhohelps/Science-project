@@ -53,3 +53,26 @@
     </script>
 </body>
 </html>
+// This part pulls the games from your JSON file and puts them on the page
+fetch('games.json')
+    .then(response => response.json())
+    .then(games => {
+        const container = document.createElement('div');
+        container.style = "display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 20px; padding: 20px;";
+        document.body.appendChild(container);
+
+        games.forEach(game => {
+            const gameBox = document.createElement('div');
+            gameBox.innerHTML = `
+                <img src="${game.img}" style="width:100px; height:100px; border-radius:10px; cursor:pointer;" onclick="launchGame('${game.url}')">
+                <p>${game.name}</p>
+            `;
+            container.appendChild(gameBox);
+        });
+    });
+
+// This function opens the game through your unblocker
+function launchGame(gameUrl) {
+    let proxyBase = "https://vercel.app"; // Use your Vercel link here too!
+    window.location.href = proxyBase + btoa(gameUrl);
+}
